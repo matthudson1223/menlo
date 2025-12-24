@@ -17,6 +17,8 @@ from pathlib import Path
 try:
     from google.cloud import bigquery
     from google.cloud import storage
+    from google.auth import default
+    from google.auth.transport.requests import Request
     import pandas as pd
 except ImportError:
     print("ERROR: Required packages not installed.")
@@ -51,13 +53,36 @@ class PatentDataAcquisition:
     
     # Keywords for methane pyrolysis (turquoise hydrogen)
     KEYWORDS = [
+        # Direct methane pyrolysis terms
         'methane pyrolysis',
         'methane decomposition',
         'methane cracking',
-        'turquoise hydrogen',
         'methane thermolysis',
+        'methane splitting',
+
+        # Hydrogen production terms
+        'turquoise hydrogen',
         'carbon black hydrogen',
-        'methane splitting'
+        'hydrogen production from methane',
+        'hydrogen from natural gas',
+
+        # Carbon product terms
+        'carbon black production',
+        'carbon black forming',
+        'carbon nanoparticle',
+
+        # Process terms (broad enough to catch various methodologies)
+        'thermal decomposition of methane',
+        'thermochemical decomposition',
+        'plasma methane',
+        'natural gas decomposition',
+
+        # Technology-specific terms
+        'molten metal methane',
+        'plasma reactor methane'
+
+        'microwave plasma'
+        
     ]
     
     def __init__(self, project_id: str, bucket_name: str, dataset_name: str = 'patent_data'):
@@ -75,8 +100,23 @@ class PatentDataAcquisition:
         
         # Initialize clients
         try:
-            self.bq_client = bigquery.Client(project=project_id)
-            self.storage_client = storage.Client(project=project_id)
+            # Get credentials - prefer explicit key over metadata service
+            from google.oauth2 import service_account
+
+            creds_file = os.getenv('GOOGLE_APPLICATION_CREDENTIALS')
+            if creds_file and os.path.exists(creds_file):
+                # Use explicit service account key file
+                credentials = service_account.Credentials.from_service_account_file(
+                    creds_file,
+                    scopes=['https://www.googleapis.com/auth/bigquery',
+                            'https://www.googleapis.com/auth/cloud-platform']
+                )
+            else:
+                # Fall back to default credentials
+                credentials, _ = default()
+
+            self.bq_client = bigquery.Client(project=project_id, credentials=credentials)
+            self.storage_client = storage.Client(project=project_id, credentials=credentials)
             logger.info(f"Initialized clients for project: {project_id}")
         except Exception as e:
             logger.error(f"Failed to initialize GCP clients: {e}")
@@ -129,7 +169,7 @@ class PatentDataAcquisition:
         
         # Convert keywords for SQL LIKE clauses
         keyword_conditions = " OR ".join([
-            f"LOWER(abstract.text) LIKE '%{kw}%' OR LOWER(title_localized.text) LIKE '%{kw}%'"
+            f"LOWER(abstract.text) LIKE '%{kw}%' OR LOWER(title.text) LIKE '%{kw}%'"
             for kw in self.KEYWORDS
         ])
         
@@ -157,8 +197,8 @@ class PatentDataAcquisition:
               SELECT 1 FROM UNNEST(cpc) AS cpc_code
               WHERE cpc_code.code IN ('{cpc_list}')
             )
-            -- Only granted patents (higher quality)
-            AND grant_date IS NOT NULL
+            -- Only granted patents (higher quality) + recent pending applications (2020+)
+            AND (grant_date IS NOT NULL OR CAST(publication_date AS INT64) >= 20200101)
             -- Focus on US patents for consistency
             AND country_code = 'US'
             -- Recent patents (last 20 years)
@@ -176,13 +216,9 @@ class PatentDataAcquisition:
           FROM patent_base pb
           CROSS JOIN UNNEST(pb.title_localized) AS title
           CROSS JOIN UNNEST(pb.abstract_localized) AS abstract
-          WHERE 
+          WHERE
             title.language = 'en'
             AND abstract.language = 'en'
-            -- Filter by keywords in title or abstract
-            AND (
-              {keyword_conditions}
-            )
         )
         
         SELECT
@@ -194,36 +230,24 @@ class PatentDataAcquisition:
           grant_date,
           title_text,
           abstract_text,
-          -- Extract assignee names
+          -- Extract assignee names (simplified)
           ARRAY(
-            SELECT name.text 
+            SELECT asn
             FROM UNNEST(assignee) AS asn
-            CROSS JOIN UNNEST(asn.name) AS name
-            WHERE name.language = 'en'
             LIMIT 5
           ) AS assignee_names,
-          -- Extract inventor names
+          -- Extract inventor names (simplified)
           ARRAY(
-            SELECT name.text 
+            SELECT inv
             FROM UNNEST(inventor) AS inv
-            CROSS JOIN UNNEST(inv.name) AS name
-            WHERE name.language = 'en'
             LIMIT 10
           ) AS inventor_names,
           -- Extract CPC codes
           ARRAY(
-            SELECT code 
+            SELECT code
             FROM UNNEST(cpc)
             LIMIT 20
-          ) AS cpc_codes,
-          -- Extract first claim (often most comprehensive)
-          (
-            SELECT claim.text 
-            FROM UNNEST(claims_localized) AS claims
-            CROSS JOIN UNNEST(claims.claims) AS claim
-            WHERE claim.language = 'en' AND claim.num = '1'
-            LIMIT 1
-          ) AS first_claim
+          ) AS cpc_codes
         FROM patent_filtered
         WHERE row_num <= {limit}
         ORDER BY CAST(publication_date AS INT64) DESC
@@ -283,8 +307,7 @@ class PatentDataAcquisition:
             'missing_data': {
                 'title': df['title_text'].isna().sum(),
                 'abstract': df['abstract_text'].isna().sum(),
-                'assignee': df['assignee_names'].isna().sum(),
-                'first_claim': df['first_claim'].isna().sum()
+                'assignee': df['assignee_names'].isna().sum()
             },
             'top_assignees': df['assignee_names'].explode().value_counts().head(10).to_dict(),
             'avg_abstract_length': df['abstract_text'].str.len().mean(),

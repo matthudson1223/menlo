@@ -1,0 +1,775 @@
+2025-12-24 22:09:38,115 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:09:38,116 - __main__ - INFO - ============================================================
+2025-12-24 22:09:38,116 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:09:38,116 - __main__ - INFO - ============================================================
+2025-12-24 22:09:38,116 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:09:38,116 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:09:38,958 - __main__ - ERROR - Cost estimation failed: 400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field text on a value with type ARRAY<STRUCT<text STRING, language STRING, truncated BOOL>> at [49:88]
+
+Location: None
+Job ID: a9a6ec09-9907-49fa-bee0-b2738031f855
+
+2025-12-24 22:09:38,958 - __main__ - INFO -   Cost estimate: {'error': '400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field text on a value with type ARRAY<STRUCT<text STRING, language STRING, truncated BOOL>> at [49:88]\n\nLocation: None\nJob ID: a9a6ec09-9907-49fa-bee0-b2738031f855\n'}
+2025-12-24 22:09:38,958 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:09:38,958 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:09:39,190 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 42007da2-ac78-4a7b-9326-a141828eabe8
+
+2025-12-24 22:09:39,190 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 42007da2-ac78-4a7b-9326-a141828eabe8
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 442, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 390, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 249, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 42007da2-ac78-4a7b-9326-a141828eabe8
+
+2025-12-24 22:10:27,554 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:10:27,554 - __main__ - INFO - ============================================================
+2025-12-24 22:10:27,554 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:10:27,554 - __main__ - INFO - ============================================================
+2025-12-24 22:10:27,554 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:10:27,554 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:10:27,924 - __main__ - ERROR - Cost estimation failed: 400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field text on a value with type ARRAY<STRUCT<text STRING, language STRING, truncated BOOL>> at [49:88]
+
+Location: None
+Job ID: 65b820a8-5915-435f-b837-4bcedc3133fe
+
+2025-12-24 22:10:27,925 - __main__ - INFO -   Cost estimate: {'error': '400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field text on a value with type ARRAY<STRUCT<text STRING, language STRING, truncated BOOL>> at [49:88]\n\nLocation: None\nJob ID: 65b820a8-5915-435f-b837-4bcedc3133fe\n'}
+2025-12-24 22:10:27,925 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:10:27,925 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:10:28,053 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 052ae1d9-c104-46d5-8942-2cdb8f0eefb7
+
+2025-12-24 22:10:28,053 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 052ae1d9-c104-46d5-8942-2cdb8f0eefb7
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 442, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 390, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 249, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 052ae1d9-c104-46d5-8942-2cdb8f0eefb7
+
+2025-12-24 22:13:57,059 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:13:57,059 - __main__ - INFO - ============================================================
+2025-12-24 22:13:57,059 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:13:57,059 - __main__ - INFO - ============================================================
+2025-12-24 22:13:57,059 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:13:57,059 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:13:57,438 - __main__ - ERROR - Cost estimation failed: 400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field name on a value with type STRING at [66:35]
+
+Location: None
+Job ID: ab40d841-53da-4933-84b5-4248f426b795
+
+2025-12-24 22:13:57,438 - __main__ - INFO -   Cost estimate: {'error': '400 POST https://bigquery.googleapis.com/bigquery/v2/projects/menlo-482216/jobs?prettyPrint=false: Cannot access field name on a value with type STRING at [66:35]\n\nLocation: None\nJob ID: ab40d841-53da-4933-84b5-4248f426b795\n'}
+2025-12-24 22:13:57,438 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:13:57,438 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:13:57,565 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 9e6aee1c-e79e-445a-b4f7-1d4b24ad77d5
+
+2025-12-24 22:13:57,565 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 9e6aee1c-e79e-445a-b4f7-1d4b24ad77d5
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 441, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 389, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 249, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 9e6aee1c-e79e-445a-b4f7-1d4b24ad77d5
+
+2025-12-24 22:14:39,736 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:14:39,737 - __main__ - INFO - ============================================================
+2025-12-24 22:14:39,737 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:14:39,737 - __main__ - INFO - ============================================================
+2025-12-24 22:14:39,737 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:14:39,737 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:14:40,338 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:14:40,338 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:14:40,338 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:14:40,467 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a8760401-3133-4a14-9971-eca61a21847d
+
+2025-12-24 22:14:40,468 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a8760401-3133-4a14-9971-eca61a21847d
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 439, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 387, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 247, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a8760401-3133-4a14-9971-eca61a21847d
+
+2025-12-24 22:15:35,301 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:15:35,301 - __main__ - INFO - ============================================================
+2025-12-24 22:15:35,301 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:15:35,301 - __main__ - INFO - ============================================================
+2025-12-24 22:15:35,301 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:15:35,301 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:15:35,754 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:15:35,754 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:15:35,754 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:15:35,956 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 52475fea-00f8-4c83-8f73-b3032d80846a
+
+2025-12-24 22:15:35,956 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 52475fea-00f8-4c83-8f73-b3032d80846a
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 439, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 387, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 247, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 52475fea-00f8-4c83-8f73-b3032d80846a
+
+2025-12-24 22:16:15,222 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:16:15,222 - __main__ - INFO - ============================================================
+2025-12-24 22:16:15,222 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:16:15,223 - __main__ - INFO - ============================================================
+2025-12-24 22:16:15,223 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:16:15,223 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:16:16,095 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:16:16,095 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:16:16,095 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:16:19,751 - __main__ - INFO - Query completed:
+2025-12-24 22:16:19,751 - __main__ - INFO -   - Bytes processed: 388,562,730,025
+2025-12-24 22:16:19,751 - __main__ - INFO -   - Bytes billed: 388,563,468,288
+2025-12-24 22:16:19,752 - __main__ - INFO -   - Slot time: 3565699 ms
+2025-12-24 22:16:19,752 - __main__ - ERROR - Query execution failed: Please install the 'db-dtypes' package to use this function.
+2025-12-24 22:16:19,752 - __main__ - ERROR - Pipeline failed: Please install the 'db-dtypes' package to use this function.
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/_pandas_helpers.py", line 59, in <module>
+    import db_dtypes  # type: ignore
+    ^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'db_dtypes'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 446, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 394, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 263, in execute_query
+    df = results.to_dataframe()
+         ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/table.py", line 2597, in to_dataframe
+    _pandas_helpers.verify_pandas_imports()
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/_pandas_helpers.py", line 1117, in verify_pandas_imports
+    raise ValueError(_NO_DB_TYPES_ERROR) from db_dtypes_import_exception
+ValueError: Please install the 'db-dtypes' package to use this function.
+2025-12-24 22:16:51,135 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:16:51,136 - __main__ - INFO - ============================================================
+2025-12-24 22:16:51,136 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:16:51,136 - __main__ - INFO - ============================================================
+2025-12-24 22:16:51,136 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:16:51,136 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:16:51,746 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:16:51,747 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:16:51,747 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:16:52,302 - __main__ - INFO - Query completed:
+2025-12-24 22:16:52,302 - __main__ - INFO -   - Bytes processed: 0
+2025-12-24 22:16:52,302 - __main__ - INFO -   - Bytes billed: 0
+2025-12-24 22:16:52,303 - __main__ - INFO -   - Slot time: None ms
+2025-12-24 22:16:52,463 - __main__ - INFO - Retrieved 68 patent records
+2025-12-24 22:16:52,463 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:16:52,480 - __main__ - INFO -   Validation: {
+  "total_patents": 68,
+  "date_range": {
+    "earliest": "20030821",
+    "latest": "20241015"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Palo Alto Research Center Incorporated": 8,
+    "Saudi Arabian Oil Company": 6,
+    "Halliburton Energy Services, Inc.": 4,
+    "Chevron Phillips Chemical Company Lp": 4,
+    "Xerox Corporation": 4,
+    "Honeywell International Inc.": 4,
+    "West Virginia University Board of Governors on behalf of West Virginia University": 4,
+    "Nanyang Technological University": 4,
+    "Sk Innovation Co., Ltd.": 4,
+    "Molten Industries Inc.": 2
+  },
+  "avg_abstract_length": 730.2205882352941,
+  "unique_cpc_codes": 216,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:16:52,480 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:16:52,493 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_221652.csv
+2025-12-24 22:16:52,495 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_221652.json
+2025-12-24 22:16:52,535 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_221652.parquet
+2025-12-24 22:16:52,730 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:16:52,731 - __main__ - INFO - Files saved locally only
+2025-12-24 22:16:52,731 - __main__ - INFO - ============================================================
+2025-12-24 22:16:52,731 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:16:52,731 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_221652.json
+2025-12-24 22:16:52,731 - __main__ - INFO - ============================================================
+2025-12-24 22:18:21,292 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:18:21,292 - __main__ - INFO - ============================================================
+2025-12-24 22:18:21,292 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:18:21,292 - __main__ - INFO - ============================================================
+2025-12-24 22:18:21,292 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:18:21,292 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:18:21,764 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:18:21,764 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:18:21,764 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:18:21,889 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 74a157df-de42-4768-a34f-d3f0169c6fe4
+
+2025-12-24 22:18:21,889 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 74a157df-de42-4768-a34f-d3f0169c6fe4
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 446, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 394, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 254, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: 74a157df-de42-4768-a34f-d3f0169c6fe4
+
+2025-12-24 22:28:57,519 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:28:57,520 - __main__ - INFO - ============================================================
+2025-12-24 22:28:57,520 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:28:57,520 - __main__ - INFO - ============================================================
+2025-12-24 22:28:57,520 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:28:57,520 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:28:58,103 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:28:58,103 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:28:58,103 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:29:01,803 - __main__ - INFO - Query completed:
+2025-12-24 22:29:01,803 - __main__ - INFO -   - Bytes processed: 388,562,730,025
+2025-12-24 22:29:01,804 - __main__ - INFO -   - Bytes billed: 388,563,468,288
+2025-12-24 22:29:01,805 - __main__ - INFO -   - Slot time: 2190170 ms
+2025-12-24 22:29:01,993 - __main__ - INFO - Retrieved 154 patent records
+2025-12-24 22:29:01,993 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:29:02,014 - __main__ - INFO -   Validation: {
+  "total_patents": 154,
+  "date_range": {
+    "earliest": "20030130",
+    "latest": "20241027"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 10,
+    "West Virginia University Research Corporation": 9,
+    "Palo Alto Research Center Incorporated": 8,
+    "Eden Innovations Ltd.": 8,
+    "Molten Industries Inc.": 6,
+    "Aramco Services Company": 6,
+    "Monolith Materials, Inc.": 5,
+    "Halliburton Energy Services, Inc.": 4,
+    "Xerox Corporation": 4,
+    "HBI S.r.l.": 4
+  },
+  "avg_abstract_length": 667.6883116883117,
+  "unique_cpc_codes": 436,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:29:02,014 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:29:02,039 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_222902.csv
+2025-12-24 22:29:02,042 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_222902.json
+2025-12-24 22:29:02,091 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_222902.parquet
+2025-12-24 22:29:02,305 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:29:02,305 - __main__ - INFO - Files saved locally only
+2025-12-24 22:29:02,306 - __main__ - INFO - ============================================================
+2025-12-24 22:29:02,306 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:29:02,306 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_222902.json
+2025-12-24 22:29:02,306 - __main__ - INFO - ============================================================
+2025-12-24 22:34:29,004 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:34:29,004 - __main__ - INFO - ============================================================
+2025-12-24 22:34:29,004 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:34:29,005 - __main__ - INFO - ============================================================
+2025-12-24 22:34:29,005 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:34:29,005 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:34:29,534 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:34:29,534 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:34:29,534 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:34:29,683 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a75524d6-9fd3-4fc6-b033-8b366dcf747f
+
+2025-12-24 22:34:29,683 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a75524d6-9fd3-4fc6-b033-8b366dcf747f
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 466, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 414, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 274, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a75524d6-9fd3-4fc6-b033-8b366dcf747f
+
+2025-12-24 22:39:19,913 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:39:19,914 - __main__ - INFO - ============================================================
+2025-12-24 22:39:19,914 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:39:19,915 - __main__ - INFO - ============================================================
+2025-12-24 22:39:19,915 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:39:19,915 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:39:20,379 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:39:20,379 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:39:20,380 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:39:20,512 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a6b1f8be-1691-4072-a386-762dc39b3b65
+
+2025-12-24 22:39:20,513 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a6b1f8be-1691-4072-a386-762dc39b3b65
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 466, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 414, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 274, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: a6b1f8be-1691-4072-a386-762dc39b3b65
+
+2025-12-24 22:40:44,156 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:40:44,156 - __main__ - INFO - ============================================================
+2025-12-24 22:40:44,156 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:40:44,156 - __main__ - INFO - ============================================================
+2025-12-24 22:40:44,157 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:40:44,157 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:40:44,849 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:40:44,850 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:40:44,850 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:40:45,404 - __main__ - INFO - Query completed:
+2025-12-24 22:40:45,404 - __main__ - INFO -   - Bytes processed: 0
+2025-12-24 22:40:45,404 - __main__ - INFO -   - Bytes billed: 0
+2025-12-24 22:40:45,404 - __main__ - INFO -   - Slot time: None ms
+2025-12-24 22:40:45,609 - __main__ - INFO - Retrieved 154 patent records
+2025-12-24 22:40:45,610 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:40:45,636 - __main__ - INFO -   Validation: {
+  "total_patents": 154,
+  "date_range": {
+    "earliest": "20030130",
+    "latest": "20241027"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 10,
+    "West Virginia University Research Corporation": 9,
+    "Palo Alto Research Center Incorporated": 8,
+    "Eden Innovations Ltd.": 8,
+    "Molten Industries Inc.": 6,
+    "Aramco Services Company": 6,
+    "Monolith Materials, Inc.": 5,
+    "Halliburton Energy Services, Inc.": 4,
+    "Xerox Corporation": 4,
+    "HBI S.r.l.": 4
+  },
+  "avg_abstract_length": 667.6883116883117,
+  "unique_cpc_codes": 436,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:40:45,636 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:40:45,660 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_224045.csv
+2025-12-24 22:40:45,663 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_224045.json
+2025-12-24 22:40:45,709 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_224045.parquet
+2025-12-24 22:40:45,885 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:40:45,885 - __main__ - INFO - Files saved locally only
+2025-12-24 22:40:45,886 - __main__ - INFO - ============================================================
+2025-12-24 22:40:45,886 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:40:45,886 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_224045.json
+2025-12-24 22:40:45,887 - __main__ - INFO - ============================================================
+2025-12-24 22:47:05,117 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:47:05,118 - __main__ - INFO - ============================================================
+2025-12-24 22:47:05,118 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:47:05,118 - __main__ - INFO - ============================================================
+2025-12-24 22:47:05,118 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:47:05,118 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:47:05,704 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:47:05,704 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:47:05,704 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:47:06,458 - __main__ - INFO - Query completed:
+2025-12-24 22:47:06,458 - __main__ - INFO -   - Bytes processed: 0
+2025-12-24 22:47:06,459 - __main__ - INFO -   - Bytes billed: 0
+2025-12-24 22:47:06,459 - __main__ - INFO -   - Slot time: None ms
+2025-12-24 22:47:06,652 - __main__ - INFO - Retrieved 154 patent records
+2025-12-24 22:47:06,652 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:47:06,657 - __main__ - INFO -   Validation: {
+  "total_patents": 154,
+  "date_range": {
+    "earliest": "20030130",
+    "latest": "20241027"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 10,
+    "West Virginia University Research Corporation": 9,
+    "Palo Alto Research Center Incorporated": 8,
+    "Eden Innovations Ltd.": 8,
+    "Molten Industries Inc.": 6,
+    "Aramco Services Company": 6,
+    "Monolith Materials, Inc.": 5,
+    "Halliburton Energy Services, Inc.": 4,
+    "Xerox Corporation": 4,
+    "HBI S.r.l.": 4
+  },
+  "avg_abstract_length": 667.6883116883117,
+  "unique_cpc_codes": 436,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:47:06,657 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:47:06,681 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_224706.csv
+2025-12-24 22:47:06,725 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_224706.json
+2025-12-24 22:47:06,744 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_224706.parquet
+2025-12-24 22:47:06,927 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:47:06,927 - __main__ - INFO - Files saved locally only
+2025-12-24 22:47:06,928 - __main__ - INFO - ============================================================
+2025-12-24 22:47:06,928 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:47:06,928 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_224706.json
+2025-12-24 22:47:06,928 - __main__ - INFO - ============================================================
+2025-12-24 22:48:46,817 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:48:46,817 - __main__ - INFO - ============================================================
+2025-12-24 22:48:46,817 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:48:46,817 - __main__ - INFO - ============================================================
+2025-12-24 22:48:46,817 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:48:46,817 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:48:47,520 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:48:47,520 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:48:47,520 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:48:51,507 - __main__ - INFO - Query completed:
+2025-12-24 22:48:51,507 - __main__ - INFO -   - Bytes processed: 388,562,730,025
+2025-12-24 22:48:51,507 - __main__ - INFO -   - Bytes billed: 388,563,468,288
+2025-12-24 22:48:51,507 - __main__ - INFO -   - Slot time: 2523033 ms
+2025-12-24 22:48:52,382 - __main__ - INFO - Retrieved 2000 patent records
+2025-12-24 22:48:52,382 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:48:52,395 - __main__ - INFO -   Validation: {
+  "total_patents": 2000,
+  "date_range": {
+    "earliest": "20141024",
+    "latest": "20250625"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 82,
+    "Eastman Chemical Company": 48,
+    "Topsoe A/S": 42,
+    "Contemporary Amperex Technology (Hong Kong) Limited": 40,
+    "Btr New Material Group Co., Ltd.": 30,
+    "8 Rivers Capital, Llc": 24,
+    "Aspen Aerogels, Inc.": 24,
+    "Air Products And Chemicals, Inc.": 22,
+    "Lg Energy Solution, Ltd.": 22,
+    "Kuraray Co., Ltd.": 22
+  },
+  "avg_abstract_length": 671.1745,
+  "unique_cpc_codes": 3167,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:48:52,395 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:48:52,701 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_224852.csv
+2025-12-24 22:48:52,740 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_224852.json
+2025-12-24 22:48:52,775 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_224852.parquet
+2025-12-24 22:48:52,960 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:48:52,960 - __main__ - INFO - Files saved locally only
+2025-12-24 22:48:52,961 - __main__ - INFO - ============================================================
+2025-12-24 22:48:52,961 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:48:52,961 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_224852.json
+2025-12-24 22:48:52,961 - __main__ - INFO - ============================================================
