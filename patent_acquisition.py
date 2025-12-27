@@ -43,46 +43,48 @@ class PatentDataAcquisition:
     """
     
     # Methane pyrolysis-specific CPC codes
+   # Expanded CPC list to include Plasma, Molten Media, and Advanced Carbon
     CPC_CODES = [
-        'C01B3/02',    # Hydrogen from hydrocarbons
-        'C01B3/24',    # Hydrogen by thermocatalytic decomposition
-        'C01B32/05',   # Carbon preparation from hydrocarbons
-        'C10G9/00',    # Thermal cracking
-        'C01B2203/0233'  # Methane feedstock
+        'C01B3/02',           # Hydrogen from hydrocarbons
+        'C01B3/24',           # Hydrogen by thermocatalytic decomposition
+        'C01B32/05',          # Carbon preparation from hydrocarbons
+        'C10G9/00',           # Thermal cracking
+        'C01B2203/0233',      # Methane feedstock indexing
+        
+        # --- Added Advanced Turquoise Hydrogen Codes ---
+        'C01B2203/0861',      # Heating by plasma
+        'C01B3/348',          # Decomposition in molten media (metals/salts)
+        'B01J19/126',         # Microwave energy heating
+        'B01J8/18',           # Fluidized-bed reactor designs
+        'C01B32/162',         # Carbon Nanotubes (high-value output)
+        'Y02E60/36'           # Climate Change Mitigation (Hydrogen tech)
     ]
     
-    # Keywords for methane pyrolysis (turquoise hydrogen)
+    # Enhanced keywords for higher relevance and technical depth
     KEYWORDS = [
         # Direct methane pyrolysis terms
-        'methane pyrolysis',
-        'methane decomposition',
-        'methane cracking',
-        'methane thermolysis',
-        'methane splitting',
+        'methane pyrolysis', 'methane decomposition', 'methane cracking',
+        'methane thermolysis', 'methane splitting', 'non-oxidative decomposition',
 
-        # Hydrogen production terms
-        'turquoise hydrogen',
-        'carbon black hydrogen',
-        'hydrogen production from methane',
-        'hydrogen from natural gas',
+        # Hydrogen production & Branding
+        'turquoise hydrogen', 'CO2-free hydrogen', 'carbon black hydrogen',
+        'hydrogen production from methane', 'hydrogen from natural gas',
+        'solid carbon byproduct',
 
-        # Carbon product terms
-        'carbon black production',
-        'carbon black forming',
-        'carbon nanoparticle',
+        # Carbon product & Morphology (Critical for LLM training)
+        'carbon black production', 'carbon nanoparticle', 'graphitic carbon',
+        'carbon nanotubes', 'CNTs', 'multi-walled carbon nanotubes',
+        'graphene synthesis', 'carbon nanofiber',
 
-        # Process terms (broad enough to catch various methodologies)
-        'thermal decomposition of methane',
-        'thermochemical decomposition',
-        'plasma methane',
-        'natural gas decomposition',
+        # Process & Reactor Physics
+        'thermal decomposition of methane', 'thermochemical decomposition',
+        'plasma methane', 'plasma torch', 'plasma arc', 'microwave plasma',
+        'thermal plasma reactor', 'cold plasma', 'gliding arc',
 
-        # Technology-specific terms
-        'molten metal methane',
-        'plasma reactor methane'
-
-        'microwave plasma'
-        
+        # Technology-specific & Chemical Signatures
+        'molten metal methane', 'molten salt pyrolysis', 'bubble column reactor',
+        'catalytic methane decomposition', 'CMD', 'nickel catalyst methane',
+        'iron catalyst methane', 'acetylene selectivity', 'coke formation'
     ]
     
     def __init__(self, project_id: str, bucket_name: str, dataset_name: str = 'patent_data'):
@@ -208,17 +210,18 @@ class PatentDataAcquisition:
         patent_filtered AS (
           SELECT
             pb.*,
-            title.text AS title_text,
-            abstract.text AS abstract_text,
+            -- Take FIRST English title only (prevents duplicates)
+            (SELECT text FROM UNNEST(pb.title_localized) WHERE language = 'en' LIMIT 1) AS title_text,
+            -- Take FIRST English abstract only (prevents duplicates)
+            (SELECT text FROM UNNEST(pb.abstract_localized) WHERE language = 'en' LIMIT 1) AS abstract_text,
             ROW_NUMBER() OVER (
               ORDER BY CAST(publication_date AS INT64) DESC
             ) AS row_num
           FROM patent_base pb
-          CROSS JOIN UNNEST(pb.title_localized) AS title
-          CROSS JOIN UNNEST(pb.abstract_localized) AS abstract
           WHERE
-            title.language = 'en'
-            AND abstract.language = 'en'
+            -- Ensure has at least one English title and abstract
+            EXISTS(SELECT 1 FROM UNNEST(pb.title_localized) WHERE language = 'en')
+            AND EXISTS(SELECT 1 FROM UNNEST(pb.abstract_localized) WHERE language = 'en')
         )
         
         SELECT
@@ -287,7 +290,26 @@ class PatentDataAcquisition:
         except Exception as e:
             logger.error(f"Query execution failed: {e}")
             raise
-    
+
+    def validate_no_duplicates(self, df: pd.DataFrame) -> None:
+        """
+        Validate that there are no duplicate patent numbers.
+
+        Args:
+            df: DataFrame with patent records
+
+        Raises:
+            ValueError: If duplicates are found
+        """
+        duplicate_count = df['publication_number'].duplicated().sum()
+        if duplicate_count > 0:
+            duplicates = df[df['publication_number'].duplicated(keep=False)]
+            logger.error(f"Found {duplicate_count} duplicate patent records!")
+            logger.error(f"Sample duplicates:\n{duplicates[['publication_number', 'title_text']].head(10)}")
+            raise ValueError(f"Dataset contains {duplicate_count} duplicates. Fix the query.")
+
+        logger.info(f"✓ No duplicates found - all {len(df)} patents are unique")
+
     def validate_dataset(self, df: pd.DataFrame) -> Dict[str, any]:
         """
         Validate the acquired patent dataset.
@@ -411,9 +433,13 @@ class PatentDataAcquisition:
         # Step 3: Execute query
         logger.info("Step 3: Executing query")
         df = self.execute_query(query)
-        
+
+        # Step 3.5: Validate no duplicates
+        logger.info("Step 3.5: Checking for duplicate patents")
+        self.validate_no_duplicates(df)
+
         # Step 4: Validate dataset
-        logger.info("Step 4: Validating dataset")
+        logger.info("Step 4: Validating dataset quality")
         validation_stats = self.validate_dataset(df)
         logger.info(f"  Validation: {json.dumps(validation_stats, indent=2, default=str)}")
         

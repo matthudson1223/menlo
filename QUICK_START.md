@@ -17,7 +17,7 @@ pip install -r requirements.txt
 
 # 3. Set your GCP project
 export GCP_PROJECT_ID="menlo-482216"
-export GCS_BUCKET_NAME="your-project-id-patent-data"
+export GCS_BUCKET_NAME="menlo-patent-data"
 
 # 4. Authenticate
 gcloud auth application-default login

@@ -773,3 +773,242 @@ Job ID: a6b1f8be-1691-4072-a386-762dc39b3b65
 2025-12-24 22:48:52,961 - __main__ - INFO - Pipeline completed successfully!
 2025-12-24 22:48:52,961 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_224852.json
 2025-12-24 22:48:52,961 - __main__ - INFO - ============================================================
+2025-12-24 22:50:14,257 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-24 22:50:14,257 - __main__ - INFO - ============================================================
+2025-12-24 22:50:14,257 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-24 22:50:14,257 - __main__ - INFO - ============================================================
+2025-12-24 22:50:14,257 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-24 22:50:14,257 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-24 22:50:15,172 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-24 22:50:15,173 - __main__ - INFO - Step 3: Executing query
+2025-12-24 22:50:15,173 - __main__ - INFO - Executing BigQuery query...
+2025-12-24 22:50:16,069 - __main__ - INFO - Query completed:
+2025-12-24 22:50:16,069 - __main__ - INFO -   - Bytes processed: 0
+2025-12-24 22:50:16,070 - __main__ - INFO -   - Bytes billed: 0
+2025-12-24 22:50:16,070 - __main__ - INFO -   - Slot time: None ms
+2025-12-24 22:50:16,963 - __main__ - INFO - Retrieved 2000 patent records
+2025-12-24 22:50:16,964 - __main__ - INFO - Step 4: Validating dataset
+2025-12-24 22:50:16,977 - __main__ - INFO -   Validation: {
+  "total_patents": 2000,
+  "date_range": {
+    "earliest": "20141024",
+    "latest": "20250625"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 82,
+    "Eastman Chemical Company": 48,
+    "Topsoe A/S": 42,
+    "Contemporary Amperex Technology (Hong Kong) Limited": 40,
+    "Btr New Material Group Co., Ltd.": 30,
+    "8 Rivers Capital, Llc": 24,
+    "Aspen Aerogels, Inc.": 24,
+    "Air Products And Chemicals, Inc.": 22,
+    "Lg Energy Solution, Ltd.": 22,
+    "Kuraray Co., Ltd.": 22
+  },
+  "avg_abstract_length": 671.1745,
+  "unique_cpc_codes": 3167,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-24 22:50:16,977 - __main__ - INFO - Step 5: Saving results
+2025-12-24 22:50:17,247 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251224_225016.csv
+2025-12-24 22:50:17,285 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251224_225016.json
+2025-12-24 22:50:17,322 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251224_225016.parquet
+2025-12-24 22:50:17,516 - __main__ - WARNING - GCS upload failed: 404 POST https://storage.googleapis.com/upload/storage/v1/b/menlo-482216-patent-data/o?uploadType=multipart: {
+  "error": {
+    "code": 404,
+    "message": "The specified bucket does not exist.",
+    "errors": [
+      {
+        "message": "The specified bucket does not exist.",
+        "domain": "global",
+        "reason": "notFound"
+      }
+    ]
+  }
+}
+: ('Request failed with status code', 404, 'Expected one of', <HTTPStatus.OK: 200>)
+2025-12-24 22:50:17,516 - __main__ - INFO - Files saved locally only
+2025-12-24 22:50:17,517 - __main__ - INFO - ============================================================
+2025-12-24 22:50:17,517 - __main__ - INFO - Pipeline completed successfully!
+2025-12-24 22:50:17,517 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251224_225017.json
+2025-12-24 22:50:17,517 - __main__ - INFO - ============================================================
+2025-12-27 14:15:51,148 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-27 14:15:51,149 - __main__ - INFO - ============================================================
+2025-12-27 14:15:51,149 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-27 14:15:51,149 - __main__ - INFO - ============================================================
+2025-12-27 14:15:51,149 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-27 14:15:51,149 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-27 14:15:51,827 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-27 14:15:51,828 - __main__ - INFO - Step 3: Executing query
+2025-12-27 14:15:51,828 - __main__ - INFO - Executing BigQuery query...
+2025-12-27 14:15:51,968 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: b1660784-377b-4551-88df-ec956f87f032
+
+2025-12-27 14:15:51,968 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: b1660784-377b-4551-88df-ec956f87f032
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 465, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 413, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 273, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: b1660784-377b-4551-88df-ec956f87f032
+
+2025-12-27 14:19:01,543 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-27 14:19:01,548 - __main__ - INFO - ============================================================
+2025-12-27 14:19:01,548 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-27 14:19:01,548 - __main__ - INFO - ============================================================
+2025-12-27 14:19:01,548 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-27 14:19:01,548 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-27 14:19:02,011 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-27 14:19:02,012 - __main__ - INFO - Step 3: Executing query
+2025-12-27 14:19:02,012 - __main__ - INFO - Executing BigQuery query...
+2025-12-27 14:19:02,268 - __main__ - ERROR - Query execution failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: be5c2a37-9a92-4f85-b519-7f4e716d7a7c
+
+2025-12-27 14:19:02,268 - __main__ - ERROR - Pipeline failed: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: be5c2a37-9a92-4f85-b519-7f4e716d7a7c
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 465, in main
+    results = pipeline.run_acquisition_pipeline(limit=2000)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 413, in run_acquisition_pipeline
+    df = self.execute_query(query)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/./patent_acquisition.py", line 273, in execute_query
+    results = query_job.result()
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1773, in result
+    while not is_job_done():
+              ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 294, in retry_wrapped_func
+    return retry_target(
+           ^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 156, in retry_target
+    next_sleep = _retry_error_helper(
+                 ^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_base.py", line 214, in _retry_error_helper
+    raise final_exc from source_exc
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/api_core/retry/retry_unary.py", line 147, in retry_target
+    result = target()
+             ^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/cloud/bigquery/job/query.py", line 1722, in is_job_done
+    raise job_failed_exception
+google.api_core.exceptions.Forbidden: 403 Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.; reason: accessDenied, message: Access Denied: BigQuery BigQuery: Missing required OAuth scope. Need BigQuery or Cloud Platform read scope.
+
+Location: US
+Job ID: be5c2a37-9a92-4f85-b519-7f4e716d7a7c
+
+2025-12-27 14:20:32,657 - __main__ - INFO - Initialized clients for project: menlo-482216
+2025-12-27 14:20:32,658 - __main__ - INFO - ============================================================
+2025-12-27 14:20:32,658 - __main__ - INFO - Starting Patent Data Acquisition Pipeline
+2025-12-27 14:20:32,658 - __main__ - INFO - ============================================================
+2025-12-27 14:20:32,658 - __main__ - INFO - Step 1: Building query for 2000 patents
+2025-12-27 14:20:32,658 - __main__ - INFO - Step 2: Estimating query cost
+2025-12-27 14:20:33,524 - __main__ - INFO -   Cost estimate: {'bytes_processed': 388562730025, 'gb_processed': 361.8772421265021, 'estimated_cost_usd': 1.766978721320811, 'within_free_tier': True}
+2025-12-27 14:20:33,525 - __main__ - INFO - Step 3: Executing query
+2025-12-27 14:20:33,525 - __main__ - INFO - Executing BigQuery query...
+2025-12-27 14:20:37,957 - __main__ - INFO - Query completed:
+2025-12-27 14:20:37,957 - __main__ - INFO -   - Bytes processed: 388,562,730,025
+2025-12-27 14:20:37,958 - __main__ - INFO -   - Bytes billed: 388,563,468,288
+2025-12-27 14:20:37,958 - __main__ - INFO -   - Slot time: 3486733 ms
+2025-12-27 14:20:39,050 - __main__ - INFO - Retrieved 2000 patent records
+2025-12-27 14:20:39,051 - __main__ - INFO - Step 4: Validating dataset
+2025-12-27 14:20:39,065 - __main__ - INFO -   Validation: {
+  "total_patents": 2000,
+  "date_range": {
+    "earliest": "20141024",
+    "latest": "20250625"
+  },
+  "missing_data": {
+    "title": "0",
+    "abstract": "0",
+    "assignee": "0"
+  },
+  "top_assignees": {
+    "Saudi Arabian Oil Company": 82,
+    "Eastman Chemical Company": 48,
+    "Topsoe A/S": 42,
+    "Contemporary Amperex Technology (Hong Kong) Limited": 40,
+    "Btr New Material Group Co., Ltd.": 30,
+    "Air Products And Chemicals, Inc.": 24,
+    "8 Rivers Capital, Llc": 24,
+    "Aspen Aerogels, Inc.": 24,
+    "Lg Energy Solution, Ltd.": 22,
+    "Kuraray Co., Ltd.": 22
+  },
+  "avg_abstract_length": 670.5645,
+  "unique_cpc_codes": 3159,
+  "quality_issues": [],
+  "quality_score": "PASS"
+}
+2025-12-27 14:20:39,065 - __main__ - INFO - Step 5: Saving results
+2025-12-27 14:20:39,260 - __main__ - INFO - Saved CSV: patent_data_output/methane_pyrolysis_patents_20251227_142039.csv
+2025-12-27 14:20:39,324 - __main__ - INFO - Saved JSON: patent_data_output/methane_pyrolysis_patents_20251227_142039.json
+2025-12-27 14:20:39,355 - __main__ - INFO - Saved Parquet: patent_data_output/methane_pyrolysis_patents_20251227_142039.parquet
+2025-12-27 14:20:39,782 - __main__ - INFO - Uploaded to GCS: gs://menlo-patent-data/raw_data/methane_pyrolysis_patents_20251227_142039.csv
+2025-12-27 14:20:40,152 - __main__ - INFO - Uploaded to GCS: gs://menlo-patent-data/raw_data/methane_pyrolysis_patents_20251227_142039.json
+2025-12-27 14:20:40,422 - __main__ - INFO - Uploaded to GCS: gs://menlo-patent-data/raw_data/methane_pyrolysis_patents_20251227_142039.parquet
+2025-12-27 14:20:40,423 - __main__ - INFO - ============================================================
+2025-12-27 14:20:40,423 - __main__ - INFO - Pipeline completed successfully!
+2025-12-27 14:20:40,423 - __main__ - INFO - Summary saved to: patent_data_output/acquisition_summary_20251227_142040.json
+2025-12-27 14:20:40,423 - __main__ - INFO - ============================================================
+2025-12-27 14:39:45,183 - __main__ - ERROR - Failed to initialize GCP clients: File /tmp/patent-pipeline-key.json was not found.
+2025-12-27 14:39:45,184 - __main__ - ERROR - Pipeline failed: File /tmp/patent-pipeline-key.json was not found.
+Traceback (most recent call last):
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 485, in main
+    pipeline = PatentDataAcquisition(
+               ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_acquisition.py", line 118, in __init__
+    credentials, _ = default()
+                     ^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/auth/_default.py", line 705, in default
+    credentials, project_id = checker()
+                              ^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/auth/_default.py", line 698, in <lambda>
+    lambda: _get_explicit_environ_credentials(quota_project_id=quota_project_id),
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/auth/_default.py", line 346, in _get_explicit_environ_credentials
+    credentials, project_id = load_credentials_from_file(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/matthudson1223/menlo/patent_env/lib/python3.12/site-packages/google/auth/_default.py", line 173, in load_credentials_from_file
+    raise exceptions.DefaultCredentialsError(
+google.auth.exceptions.DefaultCredentialsError: File /tmp/patent-pipeline-key.json was not found.

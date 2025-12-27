@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+patent_env/
+venv/
+ENV/
+env/
+
+# Patent data outputs
+patent_data_output/
+processed_data_output/
+processed_data_output_clean/
+processed_data_output_test/
+phase2_preprocessing/
+phase2_utils/
+
+# Logs
+*.log
+patent_acquisition.log
+phase2_pipeline.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configuration
+.env
+.env.local
